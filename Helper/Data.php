@@ -651,7 +651,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         try {
             $projectID = $this->translationService->getProjectIds([$shortCode])[0];
             $project = $this->translationService->requestGLExchange()->getProject($projectID);
-            foreach ($project->projectLanguageDirections as $languageDirection) {
+            foreach ($project->project->projectLanguageDirections as $languageDirection) {
                 if ($languageDirection->sourceLanguage == $source && array_key_exists($languageDirection->targetLanguage, $locales)) {
                     $targetLocales[] = $languageDirection->targetLanguage;
                 }

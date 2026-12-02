@@ -1,7 +1,7 @@
 <?php
 namespace TransPerfect\GlobalLink\Block\Adminhtml\Submission\Category\Create;
 
-use \TransPerfect\GlobalLink\Block\Adminhtml\Submission\Base\Form as BaseForm;
+use TransPerfect\GlobalLink\Block\Adminhtml\Submission\Base\Form as BaseForm;
 
 /**
  * Class Form
@@ -109,7 +109,12 @@ class Form extends BaseForm
     protected function _prepareCategories()
     {
         $itemsToTranslate = $this->_coreRegistry->registry('itemsToTranslate');
-        $this->categoriesToTranslate = explode(',', $itemsToTranslate['ids']);
+        if (is_array($this->categoriesToTranslate)) {
+            $this->categoriesToTranslate = $itemsToTranslate['ids'];
+        } else {
+            $this->categoriesToTranslate = explode(',', $itemsToTranslate['ids']);
+        }
+
         $this->categoryNames = $itemsToTranslate['names'];
 
         return $this;

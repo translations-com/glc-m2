@@ -42,7 +42,7 @@ class OpenSourceClassifiers implements \Magento\Framework\Option\ArrayInterface
             $glExchange = $this->testService->getConnect();
             $auth = $glExchange->getAuthenticationResponse();
         } catch(\Exception $e) {
-            $fileFormats[0] = ['value' => 0, 'label' => 'No available File Formats, could not connect to PD'];
+            $fileFormats[0] = ['value' => 0, 'label' => 'No available File Formats, could not connect to GlobalLink'];
             return $fileFormats;
         }
 
@@ -55,7 +55,7 @@ class OpenSourceClassifiers implements \Magento\Framework\Option\ArrayInterface
             }
             $shortCodes = array_map('trim', explode(",", $shortCodeString));
             if ($auth->isError()) {
-                $fileFormats[0] = ['value' => 0, 'label' => 'No available File Formats, could not connect to PD'];
+                $fileFormats[0] = ['value' => 0, 'label' => 'No available File Formats, could not connect to GlobalLink'];
                 return $fileFormats;
             } else {
                 //DO NOTHING
@@ -108,7 +108,7 @@ class OpenSourceClassifiers implements \Magento\Framework\Option\ArrayInterface
                 }
             }
         } else {
-            $fileFormats[$i - 1] = ['value' => $i, 'label' => 'No available File Formats, could not connect to PD'];
+            $fileFormats[$i - 1] = ['value' => $i, 'label' => 'No available File Formats, could not connect to GlobalLink'];
         }
         return $fileFormats;
     }

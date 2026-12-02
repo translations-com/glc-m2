@@ -225,7 +225,7 @@ class ReceiveTranslations extends Translations
                     $maxLengthError = false;
                     $item = $this->getItemByDocTicket($target->documentId, $target->targetLanguage);
                     try {
-                        $translatedText = $this->translationService->downloadTarget($submissionID, $targetID);
+                        $translatedText = $this->translationService->downloadTarget($target->submissionId, $targetID);
 
                         $logMessage = "Target ID: {$target->targetId}, document ID: {$target->documentId}, document name: {$target->documentName}, source locale: {$target->sourceLanguage}, target locale: {$target->targetLanguage} has been downloaded.";
                         $logData = [
