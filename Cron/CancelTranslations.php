@@ -111,8 +111,8 @@ class CancelTranslations extends Translations
 
         // Remove local tasks that have been cancelled on Service side
         $itemResource = $this->itemResourceFactory->create();
-        $sbmTickets = $itemResource->getDistinctDocTicketsForQueue($queue->getId());
-        $cancelled = $this->translationService->getCancelledTargetsBySubmissions($sbmTickets);
+        //$docTickets = $itemResource->getDistinctDocTicketsForQueue($queue->getId());
+        $cancelled = $this->translationService->getCancelledTargetsBySubmissions([$queue->getData('submission_id')]);
         $canclledDocIds = $this->convertDocIds($cancelled);
         $items = $this->itemCollectionFactory->create();
         $logData = ['message' => "Beginning cancellation check for submission = " . $queue->getData('name')];
@@ -135,7 +135,7 @@ class CancelTranslations extends Translations
         }
         $remoteCancelExists = false;
         foreach ($items as $item) {
-            if (in_array($item->getPdLocaleIsoCode(), $cancelled[$item->getData('document_id')])) {
+            if (in_array($item->getData('document_id'), $canclledDocIds)) {
                 $remoteCancelExists = true;
                 $logData = ['message' => "Found remotely cancelled item that needs to be synced, item ID: " . $item->getId()];
                 if (in_array($this->helper::LOGGING_LEVEL_INFO, $this->helper->loggingLevels)) {

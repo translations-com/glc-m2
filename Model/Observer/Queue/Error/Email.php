@@ -48,29 +48,29 @@ class Email extends BaseEmail
                         ['in' => $itemIds]
                     );
                     $targetLocales = [];
-                    $submission_ticket = "Not available";
-                    $document_tickets = "Not available";
+                    $submission_ids = "Not available";
+                    $document_ids = "Not available";
                     $target_locale = "Not available";
                     if ($itemCollection != null) {
-                        $document_tickets = [];
-                        $submission_tickets = [];
+                        $document_ids = [];
+                        $submission_ids = [];
                         foreach ($itemCollection as $item) {
                             $targetLocale = $item->getPdLocaleIsoCode();
-                            $currentSubmissionTicket = $item->getSubmissionTicket();
-                            $currentDocTicket = $item->getDocumentTicket();
+                            $currentSubmissionId = $queue->getData('submission_id');
+                            $currentDocId = $item->getData('document_id');
                             if (!in_array($targetLocale, $targetLocales)) {
                                 $targetLocales[] = $targetLocale;
                             }
-                            if (!in_array($currentDocTicket, $document_tickets)) {
-                                $document_tickets[] = $currentDocTicket;
+                            if (!in_array($currentDocId, $document_ids)) {
+                                $document_ids[] = $currentDocId;
                             }
-                            if (!in_array($currentSubmissionTicket, $submission_tickets)) {
-                                $submission_tickets[] = $currentSubmissionTicket;
+                            if (!in_array($currentSubmissionId, $submission_ids)) {
+                                $submission_ids[] = $currentSubmissionId;
                             }
                         }
                         $target_locale = implode(', ', $targetLocales);
-                        $document_tickets = implode(', ', $document_tickets);
-                        $submission_ticket = implode(', ', $submission_tickets);
+                        $document_ids = implode(', ', $document_ids);
+                        $submission_ids = implode(', ', $submission_ids);
                     }
                     $messages = implode(PHP_EOL, $queue->getQueueErrors());
                     /*if (empty($messages)) {
@@ -100,7 +100,7 @@ class Email extends BaseEmail
                                 'area'  => \Magento\Framework\App\Area::AREA_FRONTEND,
                                 'store' => \Magento\Store\Model\Store::DEFAULT_STORE_ID,
                             ])
-                            ->setTemplateVars(['messages' => $messages, 'queue' => $queue, 'submission_ticket' => $submission_ticket,  'username' => $username, 'document_tickets' => $document_tickets, 'source_locale' => $source_locale, 'target_locale' => $target_locale, 'request_date' => $request_date, 'receive_date' => $receive_date])
+                            ->setTemplateVars(['messages' => $messages, 'queue' => $queue, 'submission_id' => $submission_ids,  'username' => $username, 'document_ids' => $document_ids, 'source_locale' => $source_locale, 'target_locale' => $target_locale, 'request_date' => $request_date, 'receive_date' => $receive_date])
                             ->setFrom($sender);
                         foreach($recipient as $currentRecipient){
                             $this->transportBuilder->addTo($currentRecipient);

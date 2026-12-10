@@ -12,7 +12,7 @@ namespace TransPerfect\GlobalLink\Model\Observer\Queue;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use TransPerfect\GlobalLink\Logger\BgTask\Logger;
-use \TransPerfect\GlobalLink\Model\ResourceModel\Queue\Item\CollectionFactory as ItemCollectionFactory;
+use TransPerfect\GlobalLink\Model\ResourceModel\Queue\Item\CollectionFactory as ItemCollectionFactory;
 
 /**
  * Class Email
@@ -49,7 +49,6 @@ class Email implements ObserverInterface
      * @var \TransPerfect\GlobalLink\Logger\BgTask\Logger
      */
     protected $bgLogger;
-
 
     protected $directoryList;
 
@@ -100,10 +99,10 @@ class Email implements ObserverInterface
         $username = $this->scopeConfig->getValue(self::PD_USERNAME);
         $itemCollection = $observer->getItems();
         foreach ($queues as $queue) {
-            if(!$queue->hasQueueErrors()) {
+            if (!$queue->hasQueueErrors()) {
                 $targetLocales = [];
-                $submission_ticket = null;
-                $document_tickets = [];
+                $submission_id = null;
+                $document_ids = [];
                 $request_date = $queue->getData('request_date');
                 $receive_date = date('Y-m-d H:i:s', $_SERVER['REQUEST_TIME']);
                 $source_locale = $queue->getData('source_locale');
@@ -117,13 +116,13 @@ class Email implements ObserverInterface
                 if ($items != null) {
                     foreach ($items as $item) {
                         $targetLocale = $item->getPdLocaleIsoCode();
-                        $submission_ticket = $item->getSubmissionTicket();
-                        $currentDocTicket = $item->getDocumentTicket();
+                        $submission_id = $queue->getData('submission_id');
+                        $currentDocId = $item->getData('document_id');
                         if (!in_array($targetLocale, $targetLocales)) {
                             $targetLocales[] = $targetLocale;
                         }
-                        if (!in_array($currentDocTicket, $document_tickets)) {
-                            $document_tickets[] = $currentDocTicket;
+                        if (!in_array($currentDocId, $document_ids)) {
+                            $document_ids[] = $currentDocId;
                         }
                     }
                     $target_locale = implode(', ', $targetLocales);
@@ -146,16 +145,15 @@ class Email implements ObserverInterface
                         ->setTemplateOptions([
                             'area' => \Magento\Framework\App\Area::AREA_FRONTEND,
                             'store' => \Magento\Store\Model\Store::DEFAULT_STORE_ID,])
-                        ->setTemplateVars(['queue' => $queue, 'submission_ticket' => $submission_ticket, 'username' => $username, 'document_tickets' => $document_tickets, 'source_locale' => $source_locale, 'target_locale' => $target_locale, 'request_date' => $request_date, 'receive_date' => $receive_date])
+                        ->setTemplateVars(['queue' => $queue, 'submission_id' => $submission_id, 'username' => $username, 'document_ids' => $document_ids, 'source_locale' => $source_locale, 'target_locale' => $target_locale, 'request_date' => $request_date, 'receive_date' => $receive_date])
                         ->setFrom($sender);
-                    foreach($recipient as $receiver){
+                    foreach ($recipient as $receiver) {
                         $transport->addTo($receiver);
                     }
 
                     $transport->getTransport()
                         ->sendMessage();
-                }
-                catch (\Exception $e) {
+                } catch (\Exception $e) {
                     $this->bgLogger->error($e->getMessage(), $e->getTrace());
                 }
             }

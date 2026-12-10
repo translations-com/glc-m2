@@ -17,8 +17,8 @@
             <p>
                 {{trans "New translations are ready for import for %website_name ." website_name=$queue.getWebsiteNames() |raw}}</br>
                 {{trans "Submission name: %submission_name" submission_name=$queue.getName() |raw}}</br>
-                {{trans "Submission ticket: %submission_ticket" submission_ticket=$submission_ticket}}</br>
-                {{trans "Document ticket(s): %document_tickets" document_tickets=$document_tickets}}</br>
+                {{trans "Submission ID: %submission_id" submission_ticket=submission_id}}</br>
+                {{trans "Document ID(s): %document_ids" document_tickets=document_ids}}</br>
                 {{trans "PD Username: %username" username=$username}}</br>
                 {{trans "Source locale: %source_locale" source_locale=$source_locale |raw}} </br>
                 {{trans "Target locale(s): %target_locale" target_locale=$target_locale |raw}} </br>

@@ -15,9 +15,9 @@
             <p>{{trans "There has been an error with the GlobalLink module"}}</p>
             <p>
                 {{trans "Submission name: %submission_name" submission_name=$queue.getName() |raw}}</br>
-                {{trans "Submission ticket: %submission_ticket" submission_ticket=$submission_ticket}}</br>
-                {{trans "Document ticket(s): %document_tickets" document_tickets=$document_tickets}}</br>
-                {{trans "PD Username: %username" username=$username}}</br>
+                {{trans "Submission ID: %submission_id" submission_ticket=submission_id}}</br>
+                {{trans "Document ID(s): %document_ids" document_tickets=document_ids}}</br>
+                {{trans "GL Username: %username" username=$username}}</br>
                 {{trans "Source locale: %source_locale" source_locale=$source_locale |raw}} </br>
                 {{trans "Target locale(s): %target_locale" target_locale=$target_locale |raw}} </br>
                 {{trans "Request Date: %request_date" request_date=$request_date |raw}} </br>
